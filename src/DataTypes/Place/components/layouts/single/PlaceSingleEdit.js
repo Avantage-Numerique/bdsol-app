@@ -31,6 +31,8 @@ import SingleBaseCTA from "@/src/DataTypes/common/layouts/single/defaultSections
 
 import { useMessages } from "@/common/UserNotifications/Message/MessageProvider";
 import { ShortDescription } from "@/src/DataTypes/common/layouts/ShortDescription/ShortDescription";
+import { mapSingleUrl } from "@/src/DataTypes/Equipment/components/layouts/single/mapSingleUrl";
+import UpdateSameAs from "@/src/DataTypes/common/Forms/UpdateSameAs/UpdateSameAs";
 
 const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
     let model = new Place(props.data);
@@ -125,6 +127,10 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
                 value: model?.room ?? [],
                 isValid: true,
             },
+            sameAs: {
+                value: model?.sameAs ?? [],
+                isValid: true,
+            },
         },
         //Pass a set of rules to execute a valid response of an api request
         {
@@ -173,6 +179,7 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
                 latitude: formState.inputs.latitude.value !== "" ? formState.inputs.latitude.value : undefined,
                 longitude: formState.inputs.longitude.value !== "" ? formState.inputs.longitude.value : undefined,
                 meta: getDefaultUpdateEntityMeta(auth.user, model.meta.requestedBy),
+                sameAs: formState.inputs.sameAs.value.map(mapSingleUrl),
             },
         };
 
