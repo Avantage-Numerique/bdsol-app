@@ -38,7 +38,7 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
     let model = new Place(props.data);
 
     //Extract data
-    const { createdAt, updatedAt, meta } = props.data;
+    const { _id, createdAt, updatedAt, meta } = props.data;
 
     //Import the authentication context to make sure the user is well connected
     const auth = useAuth();
@@ -183,8 +183,12 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
             },
         };
 
-        //Send the request with the specialized hook
-        submitRequest(`/places/update`, "POST", formData);
+        if (_id !== undefined) {
+            formData.data.id = _id;
+            submitRequest(`/places/update`, "POST", JSON.stringify(formData));
+        } else {
+            submitRequest(`/places/create`, "POST", JSON.stringify(formData));
+        }
     };
 
     const breadcrumbLabels = {
@@ -213,10 +217,9 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
         return [
             {
                 name: model.name,
-                location: {
-                    latitude: model?.latitude,
-                    longitude: model?.longitude,
-                },
+                postalAddress: model.postalAddress,
+                latitude: model?.latitude,
+                longitude: model?.longitude,
                 slug: model.slug,
             },
         ];
@@ -375,6 +378,7 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
                 formTools={formTools}
                 validationRules={[{ name: "IS_VALID_LONGITUDE" }]}
             />
+
             <MapWrapper
                 className=""
                 height="300px"
