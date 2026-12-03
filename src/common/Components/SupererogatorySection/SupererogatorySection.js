@@ -90,9 +90,9 @@ const JSONLDDisplay = (props) => {
 
             <details>
                 <summary>JSON+LD</summary>
-                <div class="alert alert-warning mt-2" role="alert">
+                <div className="alert alert-warning mt-2" role="alert">
                     <strong>Attention - URI non finalisées</strong>
-                    <p class="mb-0">
+                    <p className="mb-0">
                         Les URI (au format <em>&quot;http://avnu.ca/entity/42&quot;</em>) actuellement définis dans le
                         JSON-LD correspondent à la version 1 du modèle d&apos;URI et ne sont pas encore finalisées.
                         Elles ne doivent donc pas être utilisées comme valeurs <code>sameAs</code> pour le moment.
