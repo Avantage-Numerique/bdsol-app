@@ -26,14 +26,20 @@ export const persons = {
     personUploadMediaMainImage:
         "Vous pourrez téléverser une image à partir de la page de cette personne. Cette image représentera cette personne et sera affiché dans sa fiche et dans les pages qui la liste.",
 
-    memberOfOrganisations: "Membre des organisations",
     memberOfOrganisation: "Membre de l'organisation",
+    memberOfOrganisations: "Membre des organisations",
 
-    memberOfProjects: "Membre des projets",
+    locationOfOrganisation: "Organisation à cet endroit",
+    locationOfOrganisations: "Organisations à cet endroit",
+
     memberOfProject: "Membre du projet",
+    memberOfProjects: "Membre des projets",
 
     attendThisEvent: "J'ai participé à cet événement",
     attendTheseEvents: "J'ai participé à ces événements",
+
+    locationOfThisEvent: "Événement à cet endroit",
+    locationOfTheseEvents: "Événements à cet endroit",
 
     iconOfPerson: "Icône représentant une personne",
 };

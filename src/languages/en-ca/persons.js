@@ -26,14 +26,21 @@ const persons = {
     personUploadMediaMainImage:
         "Vous pourrez téléverser une image à partir de la page de cette personne. Cette image représentera cette personne et sera affiché dans sa fiche et dans les pages qui la liste.",
 
-    memberOfOrganisations: "Member of organisations",
     memberOfOrganisation: "Member of organisation",
+    memberOfOrganisations: "Member of organisations",
 
-    memberOfProjects: "Member of projects",
+    locationOfOrganisation: "Organisation at this location",
+    locationOfOrganisations: "Organisations at this location",
+
     memberOfProject: "Member of project",
+    memberOfProjects: "Member of projects",
 
-    attendThisEvent: "J'ai participé à cet événement",
-    attendTheseEvents: "J'ai participé à ces événements",
+    attendThisEvent: "I attended this event",
+    attendTheseEvents: "I attended these events",
+
+    locationOfThisEvent: "Event at this location",
+    locationOfTheseEvents: "Events at this location",
+
     iconOfPerson: "Icon representing a person",
 };
 

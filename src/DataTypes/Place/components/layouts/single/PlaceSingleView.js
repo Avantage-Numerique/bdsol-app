@@ -19,9 +19,12 @@ import SingleBaseCTA from "@/src/DataTypes/common/layouts/single/defaultSections
 
 //Styling
 import styles from "./PlaceSingleView.module.scss";
+import EntitiesTagGrid from "@/src/DataTypes/Entity/layouts/EntitiesTagGrid";
 
 const PlaceSingleView = ({ data }) => {
     const model = new Place(data);
+
+    const { organisations, events } = data;
 
     const breadcrumbLabels = {
         lieux: lang.Places,
@@ -156,10 +159,26 @@ const PlaceSingleView = ({ data }) => {
                     </li>
                 </ul>
             </SingleInfo>
+
+            {organisations.length > 0 && (
+                <SingleInfo
+                    title={`${lang.plural(lang.locationOfOrganisation, lang.locationOfOrganisations, organisations.length)}`}
+                >
+                    <EntitiesTagGrid feed={organisations} />
+                </SingleInfo>
+            )}
+
+            {events.length > 0 && (
+                <SingleInfo
+                    title={`${lang.plural(lang.locationOfThisEvent, lang.locationOfTheseEvents, events.length)}`}
+                >
+                    <EntitiesTagGrid feed={events} />
+                </SingleInfo>
+            )}
         </>
     );
     const contentColumnRight = (
-        <div>
+        <>
             {/* placeType */}
             <SingleInfo
                 title={lang.placeType}
@@ -185,7 +204,7 @@ const PlaceSingleView = ({ data }) => {
                     displayCondition={model.latitude && model.longitude}
                 />
             )}
-        </div>
+        </>
     );
 
     {
