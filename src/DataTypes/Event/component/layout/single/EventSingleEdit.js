@@ -506,8 +506,7 @@ const EventSingleEdit = ({ data }, ...props) => {
                             modalType={TYPE_PLACE}
                             isMulti={true}
                             fetch={"/places/list"}
-                            requestData={{ address: "" }}
-                            searchField={"address"}
+                            searchField={["address", "name"]}
                         />
                     </SingleInfo>
                 </div>

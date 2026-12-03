@@ -391,7 +391,7 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
     const Footer = (
         <>
             <SingleInfo title={lang.seoSection}>
-                {/* <UpdateSameAs label={lang.sameAs} name="sameAs" parentEntity={model} formTools={formTools} /> */}
+                <UpdateSameAs label={lang.sameAs} name="sameAs" parentEntity={model} formTools={formTools} />
                 <ShortDescription formTools={formTools} name="shortDescription" model={model} />
             </SingleInfo>
             {(createdAt || updatedAt || meta) && (

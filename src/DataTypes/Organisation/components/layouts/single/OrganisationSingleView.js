@@ -224,7 +224,7 @@ const OrganisationSingleView = ({ data }) => {
                     displayCondition={location?.length > 0}
                     title={lang.plural(lang.organisationPlace, lang.organisationPlaces, location?.length)}
                 >
-                    <EntitiesTagGrid feed={location} subTagProperty={"address"} columnClass={"col-12"} />
+                    <EntitiesTagGrid feed={location} subTagProperty={"postalAddress.address"} columnClass={"col-12"} />
 
                     <MapWrapper
                         className="rounded overflow-clip mt-3"

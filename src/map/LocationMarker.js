@@ -1,3 +1,6 @@
+import { useState } from "react";
+
+import { useMapEvents } from "react-leaflet";
 import { Popup } from "./DynamicMapParts";
 
 //Popup latitude and longitude onClick

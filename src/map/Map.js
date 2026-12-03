@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 
 //Map related
 import "leaflet/dist/leaflet.css";
-import { useMapEvents } from "react-leaflet";
 import MapPOI from "@/src/common/Data/MapPOI";
 
 import { MapContainer, TileLayer } from "./DynamicMapParts";
 import { addMarkers } from "./AddMarkers";
 import { LocationMarker } from "./LocationMarker";
+import { MultiMarkerBounds } from "./MultiMarkerBounds";
 
 /**
  * Used to diplay Leaflet map
@@ -113,6 +113,8 @@ const Map = ({ coordinatePopUp, ...props }) => {
                 style={{ height: "100%", width: "100%" }}
                 {...props}
             >
+                <MultiMarkerBounds locationList={props.locationList} />
+
                 <TileLayer
                     attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
                     url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"

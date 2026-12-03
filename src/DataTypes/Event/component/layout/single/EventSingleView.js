@@ -116,7 +116,7 @@ const EventSingleView = ({ data }) => {
     const fullWidthContent = (
         <div>
             <div className="row">
-                <div className="col col-md-6">
+                <div className="col">
                     <SingleInfo title="Organisations responsables">
                         <SingleInfo title={lang.entityInCharge} isSubtitle noCardLayout>
                             {model.entityInCharge && (
@@ -129,25 +129,6 @@ const EventSingleView = ({ data }) => {
                                 <EntitiesTagGrid feed={[model.organizer]} numberOfCols={1} className="mb-0 pt-1" />
                             )}
                         </SingleInfo>
-                    </SingleInfo>
-                </div>
-                <div className="col col-md-6">
-                    {/* location */}
-                    <SingleInfo title={lang.location} displayCondition={location?.length > 0}>
-                        <EntitiesTagGrid
-                            feed={location}
-                            subTagProperty={"location.address"}
-                            numberOfCols={1}
-                            className="mb-0"
-                        />
-
-                        <MapWrapper
-                            className="rounded overflow-clip mt-3"
-                            height="12lh"
-                            centerAt={[location[0].latitude, location[0].longitude].map(Number.parseFloat)}
-                            locationList={location}
-                            zoomControl={false}
-                        />
                     </SingleInfo>
                 </div>
             </div>
@@ -238,6 +219,25 @@ const EventSingleView = ({ data }) => {
                     {eventFormat && formatEnumState?.[eventFormat] && (formatEnumState?.[eventFormat] ?? eventFormat)}
                 </SingleInfo>
             </SingleInfo>
+
+            {/* location */}
+            {location && (
+                <SingleInfo
+                    displayCondition={location?.length > 0}
+                    title={lang.plural(lang.eventPlace, lang.eventPlaces, location?.length)}
+                >
+                    <EntitiesTagGrid feed={location} subTagProperty={"postalAddress.address"} columnClass={"col-12"} />
+
+                    <MapWrapper
+                        className="rounded overflow-clip mt-3"
+                        height="12lh"
+                        centerAt={[location[0].latitude, location[0].longitude].map(Number.parseFloat)}
+                        locationList={location}
+                        zoomControl={false}
+                    />
+                </SingleInfo>
+            )}
+
             {/* Url */}
             <SocialHandleDisplay
                 title={lang.externalLinks}

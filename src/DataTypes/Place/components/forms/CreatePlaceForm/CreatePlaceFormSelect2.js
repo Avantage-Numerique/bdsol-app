@@ -6,6 +6,7 @@ import { useFormUtils } from "@/src/hooks/useFormUtils/useFormUtils";
 //components
 import Button from "@/FormElements/Button/Button";
 import Input from "@/FormElements/Input/Input";
+import Select2 from "@/src/common/FormElements/Select2/Select2";
 
 //Context
 import { useAuth } from "@/src/authentification/context/auth-context";
@@ -69,6 +70,10 @@ const CreatePlaceFormSelect2 = ({ onPositiveResponse, initValues, ...props }) =>
                 value: "",
                 isValid: true,
             },
+            placeType: {
+                value: [],
+                isValid: true,
+            },
         },
         //Pass a set of rules to execute a valid response of an api request
         {
@@ -88,7 +93,7 @@ const CreatePlaceFormSelect2 = ({ onPositiveResponse, initValues, ...props }) =>
             data: {
                 name: formState.inputs.name.value,
                 description: formState.inputs.description.value,
-                location: {
+                postalAddress: {
                     address: formState.inputs.address.value,
                     city: formState.inputs.city.value,
                     region: formState.inputs.region.value,
@@ -96,9 +101,16 @@ const CreatePlaceFormSelect2 = ({ onPositiveResponse, initValues, ...props }) =>
                     province: formState.inputs.province.value,
                     postalCode: formState.inputs.postalCode.value,
                     country: formState.inputs.country.value,
-                    latitude: formState.inputs.latitude.value,
-                    longitude: formState.inputs.longitude.value,
                 },
+                latitude: formState.inputs.latitude.value,
+                longitude: formState.inputs.longitude.value,
+                placeType:
+                    formState.inputs.placeType.value?.length > 0
+                        ? formState.inputs.placeType.value.map((selectedPlaceType) => {
+                              return selectedPlaceType.value;
+                          })
+                        : [],
+                // sameAs: formState.inputs.sameAs.value,
                 meta: getDefaultCreateEntityMeta(auth.user),
             },
         };
@@ -121,7 +133,7 @@ const CreatePlaceFormSelect2 = ({ onPositiveResponse, initValues, ...props }) =>
             />
 
             <div>
-                <p>La latitude et longitude sont recommandées pour l&apos;affichage sur la carte.</p>
+                <p className="note">La latitude et longitude sont recommandées pour l&apos;affichage sur la carte.</p>
 
                 {/* latitude */}
                 <Input
@@ -196,6 +208,22 @@ const CreatePlaceFormSelect2 = ({ onPositiveResponse, initValues, ...props }) =>
                 label={lang.region}
                 placeholder={lang.placeRegionPlaceholder}
                 formTools={formTools}
+            />
+
+            <Select2
+                name="placeType"
+                label={lang.placeType}
+                formTools={formTools}
+                creatable={false} // ? à vérifier
+                isMulti={true}
+                fetch={"/taxonomies/list"}
+                allowedCategories={["placeType"]}
+                requestData={{
+                    category: "placeType",
+                    // name: "",
+                }}
+                searchField={"name"}
+                selectField={"name"}
             />
 
             <div className="col-12">
