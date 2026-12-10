@@ -10,8 +10,10 @@ export function addMarkers(locationArray) {
             if (
                 latitude != undefined &&
                 typeof latitude == "string" &&
+                latitude.length &&
                 longitude != undefined &&
-                typeof longitude == "string"
+                typeof longitude == "string" &&
+                longitude.length
             )
                 //Add marker to array
                 markersArray.push(addMarker({ latitude, longitude, name, slug, postalAddress, index }));

@@ -1,5 +1,7 @@
-import React from "react";
+import React, { createContext } from "react";
 import { MapDynamicLoaded } from "./DynamicMapParts";
+
+export const MapContext = createContext(null);
 
 //Wrapper to memoize so it doesn't remount on every input update
 
@@ -8,7 +10,11 @@ const MapWrapper = (props) => {
         return <></>;
     }
 
-    return <MapDynamicLoaded {...props} />;
+    return (
+        <MapContext.Provider value={props.setLatLng}>
+            <MapDynamicLoaded {...props} />
+        </MapContext.Provider>
+    );
 };
 
 export default React.memo(MapWrapper);
