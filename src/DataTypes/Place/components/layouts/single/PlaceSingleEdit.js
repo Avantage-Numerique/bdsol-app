@@ -33,6 +33,10 @@ import { useMessages } from "@/common/UserNotifications/Message/MessageProvider"
 import { ShortDescription } from "@/src/DataTypes/common/layouts/ShortDescription/ShortDescription";
 import { mapSingleUrl } from "@/src/DataTypes/Equipment/components/layouts/single/mapSingleUrl";
 import UpdateSameAs from "@/src/DataTypes/common/Forms/UpdateSameAs/UpdateSameAs";
+import Button from "@/src/common/FormElements/Button/Button";
+import Icon from "@/src/common/widgets/Icon/Icon";
+
+import styles from "./PlaceSingleView.module.scss";
 
 const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
     let model = new Place(props.data);
@@ -113,11 +117,11 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
             },
             latitude: {
                 value: model?.latitude ?? "",
-                isValid: false,
+                isValid: true,
             },
             longitude: {
                 value: model?.longitude ?? "",
-                isValid: false,
+                isValid: true,
             },
             placeType: {
                 value: model?.placeType ?? [],
@@ -176,8 +180,8 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
                     postalCode: formState.inputs.postalCode.value,
                     country: formState.inputs.country.value,
                 },
-                latitude: formState.inputs.latitude.value !== "" ? formState.inputs.latitude.value : undefined,
-                longitude: formState.inputs.longitude.value !== "" ? formState.inputs.longitude.value : undefined,
+                latitude: formState.inputs.latitude.value !== "" ? formState.inputs.latitude.value : "",
+                longitude: formState.inputs.longitude.value !== "" ? formState.inputs.longitude.value : "",
                 meta: getDefaultUpdateEntityMeta(auth.user, model.meta.requestedBy),
                 sameAs: formState.inputs.sameAs.value.map(mapSingleUrl),
             },
@@ -228,8 +232,8 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
     //Map update latitude and longitude
     const [latLng, setLatLng] = useState([model?.latitude ?? "", model?.longitude ?? ""]);
     useEffect(() => {
-        formTools.inputHandler("latitude", latLng?.lat, true);
-        formTools.inputHandler("longitude", latLng?.lng, true);
+        formTools.inputHandler("latitude", latLng?.[0], true);
+        formTools.inputHandler("longitude", latLng?.[1], true);
     }, [latLng]);
 
     const title = (
@@ -327,6 +331,14 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
         </>
     );
 
+    /**
+     * @type {(icon: HTMLElement) => void}
+     */
+    const resetLatLngIcon = (icon) => {
+        icon.classList.add(styles.reset);
+        setTimeout(() => icon.classList.remove(styles.reset), 500);
+    };
+
     const contentColumnRight = (
         <SingleInfo title="Informations supplémentaires">
             {/* mrc */}
@@ -351,14 +363,31 @@ const PlaceSingleEdit = ({ positiveRequestActions, ...props }) => {
                 name="placeType"
                 label={lang.placeType}
                 formTools={formTools}
-                // creatable={true}
-                //modalType={TYPE_TAXONOMY}
-                //allowedCategories={["placeType"]}
-                // isMulti={true}
+                isMulti={true}
                 fetch={"/taxonomies/placeType"}
                 searchField={"name"}
                 selectField={"name"}
+
+                // NOTE : ajouter le create avec le modal dans une future version
+                // creatable={true}
+                // modalType={TYPE_TAXONOMY}
+                // allowedCategories={["placeType"]}
             />
+
+            <h3 className="mt-4 mb-3 fs-4 d-flex align-items-center">
+                Position GPS
+                <Button
+                    className="ms-auto p-1 fs-5"
+                    outline="danger"
+                    title="Réinitialiser"
+                    onClick={(e) => {
+                        setLatLng(centerAt);
+                        resetLatLngIcon(/** @type HTMLButtonElement */ (e.currentTarget).querySelector("i"));
+                    }}
+                >
+                    <Icon iconName="undo-alt" className={`${styles["icon-rotate"]}`} />
+                </Button>
+            </h3>
 
             {/* latitude */}
             <Input

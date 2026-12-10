@@ -11,3 +11,18 @@
         }
     }
 }
+
+.icon-rotate {
+    &::before {
+        display: inline-block;
+        transition: transform 0.3s ease;
+    }
+
+    &:hover::before {
+        transform: rotate(-45deg);
+    }
+
+    &.reset::before {
+        transform: rotate(-360deg);
+    }
+}
