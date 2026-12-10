@@ -63,6 +63,7 @@ const Button = (props) => {
                 className={`${classesString}${props.disabled ? " disabled" : ""}`}
                 target={"_blank"}
                 rel="noreferrer"
+                title={props.title}
             >
                 {props.children}
             </a>
@@ -77,6 +78,7 @@ const Button = (props) => {
                 aria-disabled={props.disabled ? "true" : "false"}
                 role={"button"}
                 onClick={props.onClick}
+                title={props.title}
             >
                 {props.children}
             </Link>
@@ -87,7 +89,13 @@ const Button = (props) => {
         /* If the button is not a link, then it calls an action with onClick */
     }
     return (
-        <button className={`${classesString}`} type={props.type} onClick={props.onClick} disabled={props.disabled}>
+        <button
+            className={`${classesString}`}
+            type={props.type}
+            onClick={props.onClick}
+            disabled={props.disabled}
+            title={props.title}
+        >
             {/* Button text */}
             {props.children}
         </button>
