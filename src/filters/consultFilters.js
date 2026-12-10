@@ -10,6 +10,7 @@ filters.set("organisations", "Organisation");
 filters.set("projets", "Project");
 filters.set("evenements", "Event");
 filters.set("equipements", "Equipment");
+filters.set("lieux", "Place");
 
 /**
  * Reversed Filters, filtersUrl.get(type); In app Type => Uri slug
