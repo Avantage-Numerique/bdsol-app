@@ -321,6 +321,13 @@ const ConsultData = (props) => {
                         )}
                 </div>
             </Pagination>
+
+            {isDev && (
+                <details>
+                    <summary>Visualisation des ConsultData en dev mode</summary>
+                    <pre>{JSON.stringify(consultData, null, 2)}</pre>
+                </details>
+            )}
         </div>
     );
 };
