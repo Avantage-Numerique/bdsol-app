@@ -56,6 +56,15 @@ class Place extends EntityModel {
 
         //sets all the rest as this[key] = raw[key] value.
         this.setProperties(raw);
+
+        //Set the simple list based on the nature of the component
+        let list = [];
+
+        if (raw?.placeType) {
+            list = raw.placeType.map((p) => p.name);
+        }
+
+        this.simpleEditList(list);
     }
 
     getBreadCrumbTitle(raw) {

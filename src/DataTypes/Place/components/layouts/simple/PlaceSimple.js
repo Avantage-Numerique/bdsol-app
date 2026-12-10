@@ -3,29 +3,28 @@ import React from "react";
 /***  Local styling ***/
 import styles from "./PlaceSimple.module.scss";
 import EntitySimple from "@/DataTypes/common/layouts/EntitySimple/EntitySimple";
+import { SimpleTagList } from "@/src/DataTypes/common/layouts/EntitySimple/SimpleTagList";
 
 const PlaceSimple = ({ model }) => {
     const BottomLineContent = () => {
-        let bottomText = "";
-        if (model?.location?.address) {
-            if (model?.location?.city) bottomText = model.location.address + ", " + model.location.city;
-            else bottomText = model.location.address;
+        let bottomTextLine1 = "";
+        let bottomTextLine2 = "";
+        if (model?.postalAddress?.address) {
+            bottomTextLine1 = model.postalAddress.address;
+            if (model?.postalAddress?.city) {
+                bottomTextLine1 += ", ";
+                bottomTextLine2 = model.postalAddress.city;
+            }
         }
 
         return (
-            <div className="mb-0 text--dark" style={{ fontSize: "0.90rem" }}>
-                {/* NOTE: faire un choix entre { bottomText } et la version en dessous  <TimeTag/> */}
-                <div>{bottomText}</div>
+            <div className="d-flex flex-column pt-3 gap-3">
+                <SimpleTagList model={model} />
 
-                {/* <b>
-                    <TimeTag />
-                    {model.endDate && (
-                        <>
-                            <span> - </span>
-                            <TimeTag endingDate />
-                        </>
-                    )}
-                </b> */}
+                <div className="mt-auto text-dark-lighter">
+                    <p className="m-0">{bottomTextLine1}</p>
+                    {bottomTextLine2 && <p className="m-0">{bottomTextLine2}</p>}
+                </div>
             </div>
         );
     };
