@@ -208,7 +208,7 @@ const AppRoutesRaw = {
         asPath: "/contribuer/lieux/[slug]",
     },
     placeCreate: {
-        label: "Ajouter un lieux",
+        label: "Ajouter un lieu",
         pathname: "/contribuer/lieux",
         asPath: "/contribuer/lieux",
     },

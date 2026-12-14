@@ -62,7 +62,7 @@ export const base = {
         "Secteur géographique regroupant les régions de l'Abitibi-Témiscamingue, du Nord-du-Québec et du Nord-Est de l'Ontario francophone.",
     homePageTitle: "Explorer les ressources technologiques francophones régionales et locales",
     homePageDescription: (routes, classes = "text-decoration-underline") =>
-        `Retrouvez en quelques clics les <a href='${routes.persons.asPath}' class='${classes}' >personnes</a>, <a href='${routes.organisations.asPath}' class='${classes}' >organisations</a>, <a href='${routes.projects.asPath}' class='${classes}' >projets</a>, <a href='${routes.equipment.asPath}' class='${classes}' >équipements</a> et <a href='${routes.events.asPath}' class='${classes}' >événements</a> en lien avec le numérique sur votre territoire.`,
+        `Retrouvez en quelques clics les <a href='${routes.persons.asPath}' class='${classes}' >personnes</a>, <a href='${routes.organisations.asPath}' class='${classes}' >organisations</a>, <a href='${routes.projects.asPath}' class='${classes}' >projets</a>, <a href='${routes.equipment.asPath}' class='${classes}' >équipements</a>, <a href='${routes.events.asPath}' class='${classes}' >événements</a> et <a href='${routes.places.asPath}' class='${classes}' >lieux</a> en lien avec le numérique sur votre territoire.`,
 
     actualities: "Actualités",
     allData: "Toutes les données",

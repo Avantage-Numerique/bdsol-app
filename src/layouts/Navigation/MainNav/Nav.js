@@ -114,6 +114,16 @@ const Nav = ({ menuState, setMenuState }) => {
                                     handler={navLinkHandler}
                                     label={"Consulter les données"}
                                 />
+
+                                <ul>
+                                    <li>
+                                        <MainNavButton
+                                            route={AppRoutes.places}
+                                            iconClassName={`${Place.icon} ${styles["entity-icon"]}`}
+                                            handler={navLinkHandler}
+                                        />
+                                    </li>
+                                </ul>
                             </section>
 
                             <section className={`${styles["nav-section"]}`}>

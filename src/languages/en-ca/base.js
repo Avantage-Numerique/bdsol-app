@@ -47,7 +47,7 @@ export const base = {
 
     homePageTitle: 'The perfect tool to explore the "Croissant boréal" technological resources',
     homePageDescription: (routes, classes = "text-decoration-underline") =>
-        `In just a few clicks, find <a href='${routes.persons.asPath}' class='${classes}' >people</a>, <a href='${routes.organisations.asPath}' class='${classes}' >organizations</a>, <a href='${routes.projects.asPath}' class='${classes}' >projects</a>, <a href='${routes.equipment.asPath}' class='${classes}' >equipment</a>, and <a href='${routes.events.asPath}' class='${classes}' >events</a> related to the digital in your territory.`,
+        `In just a few clicks, find <a href='${routes.persons.asPath}' class='${classes}' >people</a>, <a href='${routes.organisations.asPath}' class='${classes}' >organizations</a>, <a href='${routes.projects.asPath}' class='${classes}' >projects</a>, <a href='${routes.equipment.asPath}' class='${classes}' >equipment</a>, <a href='${routes.events.asPath}' class='${classes}' >events</a>, and <a href='${routes.places.asPath}' class='${classes}' >places</a> related to the digital in your territory.`,
 
     actualities: "Actualities",
     menu: "Menu",
